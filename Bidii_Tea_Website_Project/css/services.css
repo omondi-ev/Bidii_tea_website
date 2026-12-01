@@ -1,0 +1,771 @@
+
+/* ==========================================================
+   BIDII TEA — SERVICES & PARTNERSHIPS
+   Dedicated Services Page Stylesheet
+   ========================================================== */
+
+
+/* ==========================================================
+   01. PAGE FOUNDATION
+   ========================================================== */
+
+.services-page {
+  background: var(--cream);
+  color: var(--body);
+}
+
+.services-page main {
+  overflow: hidden;
+}
+
+.services-page [id] {
+  scroll-margin-top: 30px;
+}
+
+
+/* ==========================================================
+   02. COMPACT PAGE INTRODUCTION
+   ========================================================== */
+
+.services-intro {
+  text-align: center;
+  padding-top: 36px;
+  padding-bottom: 30px;
+}
+
+.services-intro .eyebrow {
+  margin-bottom: 12px;
+}
+
+.services-intro h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.12;
+  margin-bottom: 15px;
+  color: var(--green);
+}
+
+.services-intro-description {
+  max-width: 790px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--body);
+}
+
+.services-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--gold);
+}
+
+.services-divider span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.services-divider svg {
+  width: 23px;
+  height: 23px;
+}
+
+
+/* ==========================================================
+   03. MAIN BUSINESS SERVICES
+   ========================================================== */
+
+.services-business {
+  display: grid;
+  gap: 26px;
+  padding-bottom: 42px;
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid #ded4bd;
+  border-radius: 10px;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.service-engineering {
+  grid-template-columns: minmax(0, 1fr) 44%;
+}
+
+.service-image {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  background: #e5e8df;
+}
+
+.service-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.025);
+}
+
+.service-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(25px, 3.4vw, 48px);
+}
+
+.service-number {
+  color: #9b701d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.service-number::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.service-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3vw, 41px);
+  line-height: 1.15;
+  color: var(--green);
+  margin-bottom: 19px;
+}
+
+.service-content p:not(.service-number) {
+  font-size: 14px;
+  line-height: 1.75;
+  margin-bottom: 14px;
+  color: var(--body);
+}
+
+.service-content strong {
+  color: var(--green);
+}
+
+
+/* ==========================================================
+   04. SERVICE BUTTONS
+   ========================================================== */
+
+.service-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 44px;
+  padding: 12px 22px;
+  margin-top: 7px;
+  border: 1px solid var(--green);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.service-button span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.service-button:hover {
+  background: var(--green);
+  color: white;
+}
+
+
+/* ==========================================================
+   05. ADVERTISING SECTION INTRODUCTION
+   ========================================================== */
+
+.service-advertisements {
+  padding-top: 30px;
+  padding-bottom: 36px;
+  border-top: 1px solid #ded8c9;
+}
+
+.advertisements-heading {
+  max-width: 760px;
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+.advertisements-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.advertisements-heading h2 {
+  color: var(--green);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.advertisements-heading p:last-child {
+  font-size: 14px;
+  margin-bottom: 0;
+  color: var(--body);
+}
+
+
+/* ==========================================================
+   06. AUTOMATIC ADVERTISING CAROUSEL
+   ========================================================== */
+
+.advert-carousel {
+  max-width: 1120px;
+  margin-inline: auto;
+  background: var(--deep);
+  border: 1px solid #b18d3d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.advert-slides {
+  position: relative;
+  background: var(--deep);
+}
+
+.advert-slide {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 250px;
+}
+
+.advert-slide[hidden] {
+  display: none !important;
+}
+
+.advert-slide.is-active {
+  animation: advertFade 0.55s ease both;
+}
+
+@keyframes advertFade {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.advert-image {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background: #214b3c;
+}
+
+.advert-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.advert-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px clamp(25px, 4vw, 55px);
+  color: #ffffff;
+}
+
+.advert-label {
+  color: #e7c26b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.advert-copy h3 {
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.advert-copy p:not(.advert-label) {
+  color: #e3eae5;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 19px;
+}
+
+.advert-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 20px;
+  min-height: 42px;
+  background: var(--gold);
+  color: var(--deep);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.advert-button:hover {
+  background: #e7c26b;
+}
+
+.advert-button span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+
+/* ==========================================================
+   07. CAROUSEL NAVIGATION CONTROLS
+   ========================================================== */
+
+.advert-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 13px 20px;
+  background: #02291e;
+  border-top: 1px solid #426153;
+}
+
+.advert-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #b99b55;
+  border-radius: 50%;
+  background: transparent;
+  color: #e7c26b;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.advert-arrow span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.advert-arrow:hover {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+.advert-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.advert-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.advert-dot::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #789084;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.advert-dot.is-active::after {
+  background: #e7c26b;
+  transform: scale(1.25);
+}
+
+.advert-dot:hover::after {
+  background: #ffffff;
+}
+
+.advert-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 13px;
+  border: 1px solid #557365;
+  border-radius: 20px;
+  background: transparent;
+  color: #e3eae5;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.advert-pause:hover {
+  border-color: var(--gold);
+  color: #e7c26b;
+}
+
+.pause-icon {
+  font-size: 12px;
+}
+
+.services-image-note {
+  max-width: 1120px;
+  margin: 10px auto 0;
+  text-align: right;
+  color: #6b726b;
+  font-size: 11px;
+  font-style: italic;
+}
+
+
+/* ==========================================================
+   08. PARTNERSHIP INVITATION
+   ========================================================== */
+
+.services-partnership {
+  padding-top: 0;
+  padding-bottom: 45px;
+}
+
+.partnership-banner {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 27px 32px;
+  background: #e9eee4;
+  border: 1px solid #cbd5c6;
+  border-radius: 10px;
+}
+
+.partnership-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--green);
+}
+
+.partnership-copy h2 {
+  color: var(--green);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+  margin-bottom: 9px;
+}
+
+.partnership-copy p {
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.partnership-button {
+  white-space: nowrap;
+  justify-content: center;
+  min-width: 145px;
+  margin-top: 0;
+}
+
+
+/* ==========================================================
+   09. TABLET RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 1150px) {
+
+  .service-content {
+    padding: 28px;
+  }
+
+  .service-content h2 {
+    font-size: 32px;
+  }
+
+  .service-image {
+    min-height: 330px;
+  }
+
+  .partnership-banner {
+    gap: 20px;
+    padding: 25px;
+  }
+
+}
+
+
+/* ==========================================================
+   10. SMALL TABLETS AND MOBILE DEVICES
+   ========================================================== */
+
+@media (max-width: 850px) {
+
+  .services-intro {
+    padding-top: 30px;
+    padding-bottom: 25px;
+  }
+
+  .service-card,
+  .service-engineering {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-engineering .service-image {
+    order: -1;
+  }
+
+  .service-image {
+    min-height: 0;
+    height: 300px;
+  }
+
+  .service-content {
+    padding: 28px;
+  }
+
+  .service-content h2 {
+    font-size: 32px;
+  }
+
+  .advert-slide {
+    grid-template-columns: 43% minmax(0, 1fr);
+  }
+
+  .advert-copy {
+    padding: 25px;
+  }
+
+  .advert-copy h3 {
+    font-size: 28px;
+  }
+
+  .partnership-banner {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .partnership-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .partnership-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .partnership-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+}
+
+
+/* ==========================================================
+   11. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+  .services-intro {
+    padding-top: 26px;
+    padding-bottom: 24px;
+  }
+
+  .services-intro h1 {
+    font-size: 36px;
+  }
+
+  .services-intro-description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .services-business {
+    gap: 20px;
+    padding-bottom: 30px;
+  }
+
+  .service-card {
+    border-radius: 8px;
+  }
+
+  .service-image {
+    height: 225px;
+  }
+
+  .service-content {
+    padding: 23px 20px 26px;
+  }
+
+  .service-content h2 {
+    font-size: 29px;
+    margin-bottom: 14px;
+  }
+
+  .service-number {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .service-content p:not(.service-number) {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .service-button {
+    padding: 12px 18px;
+  }
+
+  .service-advertisements {
+    padding-top: 25px;
+    padding-bottom: 28px;
+  }
+
+  .advertisements-heading {
+    margin-bottom: 20px;
+  }
+
+  .advertisements-heading h2 {
+    font-size: 30px;
+  }
+
+  .advert-slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advert-image {
+    height: 200px;
+    min-height: 0;
+  }
+
+  .advert-copy {
+    padding: 25px 22px;
+    min-height: 255px;
+  }
+
+  .advert-copy h3 {
+    font-size: 28px;
+  }
+
+  .advert-controls {
+    gap: 10px;
+    padding: 12px 8px;
+  }
+
+  .advert-arrow {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .advert-indicators {
+    gap: 0;
+  }
+
+  .advert-dot {
+    width: 23px;
+    height: 28px;
+  }
+
+  .advert-pause {
+    padding: 7px 10px;
+  }
+
+  .services-image-note {
+    text-align: center;
+    font-size: 10px;
+  }
+
+  .services-partnership {
+    padding-bottom: 30px;
+  }
+
+  .partnership-banner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 15px;
+    padding: 25px 20px;
+    text-align: center;
+  }
+
+  .partnership-copy h2 {
+    font-size: 28px;
+  }
+
+  .partnership-copy p {
+    font-size: 14px;
+  }
+
+  .partnership-button {
+    grid-column: auto;
+    justify-self: center;
+  }
+
+}
+
+
+/* ==========================================================
+   12. ACCESSIBILITY AND REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .services-page *,
+  .services-page *::before,
+  .services-page *::after {
+    scroll-behavior: auto;
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
