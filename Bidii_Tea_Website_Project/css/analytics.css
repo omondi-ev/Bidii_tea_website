@@ -1,0 +1,741 @@
+
+/* ==========================================================
+   BIDII TEA — READERSHIP ANALYTICS
+   Public statistics and privacy controls
+   ========================================================== */
+
+
+/* ==========================================================
+   01. ANALYTICS DESIGN VARIABLES
+   ========================================================== */
+
+:root {
+  --analytics-green: #073e2c;
+  --analytics-deep: #032f22;
+  --analytics-gold: #c79b3b;
+  --analytics-light-gold: #e7b951;
+  --analytics-cream: #f8f5ed;
+  --analytics-paper: #fffdf8;
+  --analytics-white: #ffffff;
+  --analytics-body: #343c37;
+  --analytics-muted: #6d756e;
+  --analytics-border: #dedfd5;
+}
+
+
+/* ==========================================================
+   02. VISIBILITY AND ACCESSIBILITY
+   ========================================================== */
+
+[data-analytics-counter][hidden],
+[data-analytics-stat][hidden],
+.analytics-stats[hidden],
+.analytics-consent[hidden],
+.analytics-preferences[hidden],
+.analytics-status[hidden],
+.analytics-popular-label[hidden] {
+  display: none !important;
+}
+
+.analytics-consent button,
+.analytics-preferences button,
+.analytics-privacy-link {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.analytics-consent button:focus-visible,
+.analytics-preferences button:focus-visible,
+.analytics-privacy-link:focus-visible {
+  outline: 2px solid var(--analytics-gold);
+  outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   03. PUBLIC READERSHIP STATISTICS
+   ========================================================== */
+
+.analytics-stats {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: var(--analytics-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.analytics-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.analytics-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #966b17;
+}
+
+.analytics-stat-icon svg,
+.analytics-stat > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #966b17;
+  stroke: currentColor;
+}
+
+.analytics-stat-value {
+  color: var(--analytics-green);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-stat-label {
+  color: var(--analytics-muted);
+  font-weight: 400;
+}
+
+.analytics-stat-separator {
+  color: var(--analytics-gold);
+  font-size: 12px;
+}
+
+
+/* ==========================================================
+   04. INDIVIDUAL ARTICLE COUNTERS
+   ========================================================== */
+
+.article-meta .analytics-stats {
+  justify-content: center;
+  gap: 10px 15px;
+  font-size: 12px;
+}
+
+.article-meta .analytics-stat-icon svg,
+.article-meta .analytics-stat > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.article-meta .analytics-stat-value {
+  font-weight: 600;
+}
+
+.article-readership {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.article-readership .analytics-stats {
+  justify-content: center;
+}
+
+
+/* ==========================================================
+   05. JOURNAL ARTICLE CARD COUNTERS
+   ========================================================== */
+
+.journal-card .analytics-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--analytics-border);
+  font-size: 11px;
+}
+
+.journal-card .analytics-stat-icon svg,
+.journal-card .analytics-stat > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.journal-card .analytics-stat {
+  gap: 5px;
+}
+
+.journal-card .analytics-stat-value {
+  font-weight: 600;
+}
+
+
+/* ==========================================================
+   06. FEATURED ARTICLE COUNTERS
+   ========================================================== */
+
+.featured-content .analytics-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-block: 12px;
+  font-size: 12px;
+}
+
+.featured-content .analytics-stat-icon svg,
+.featured-content .analytics-stat > svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* ==========================================================
+   07. RELATED ARTICLE COUNTERS
+   ========================================================== */
+
+.article-related-card .analytics-stats {
+  display: flex;
+  gap: 8px 12px;
+  margin-block: 10px;
+  font-size: 11px;
+}
+
+.article-related-card .analytics-stat-icon svg,
+.article-related-card .analytics-stat > svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ==========================================================
+   08. MOST READ ARTICLE LABEL
+   ========================================================== */
+
+.analytics-popular-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 10px;
+  background: #f3eddf;
+  border: 1px solid #e3d6b6;
+  border-radius: 4px;
+  color: var(--analytics-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.analytics-popular-label svg {
+  width: 13px;
+  height: 13px;
+  color: #966b17;
+}
+
+
+/* ==========================================================
+   09. ANALYTICS LOADING AND STATUS
+   ========================================================== */
+
+.analytics-status {
+  margin: 8px 0;
+  color: var(--analytics-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.analytics-status:empty {
+  display: none;
+}
+
+.analytics-stats[aria-busy="true"] {
+  opacity: 0.65;
+}
+
+.analytics-stat-value {
+  transition: opacity 0.2s ease;
+}
+
+
+/* ==========================================================
+   10. ANALYTICS CONSENT PANEL
+   ========================================================== */
+
+.analytics-consent {
+  position: fixed;
+  z-index: 1500;
+  right: 24px;
+  bottom: 24px;
+  width: min(440px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 25px;
+  background: var(--analytics-paper);
+  border: 1px solid var(--analytics-border);
+  border-top: 4px solid var(--analytics-gold);
+  border-radius: 8px;
+  box-shadow: 0 8px 35px rgba(3, 47, 34, 0.15);
+}
+
+.analytics-consent-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.analytics-consent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: var(--analytics-green);
+  border-radius: 50%;
+  color: var(--analytics-light-gold);
+}
+
+.analytics-consent-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.analytics-consent h2 {
+  margin: 0;
+  color: var(--analytics-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.analytics-consent p {
+  margin: 0 0 15px;
+  color: var(--analytics-body);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.analytics-consent a {
+  color: var(--analytics-green);
+  text-decoration: underline;
+  text-decoration-color: var(--analytics-gold);
+  text-underline-offset: 3px;
+}
+
+
+/* ==========================================================
+   11. CONSENT ACTION BUTTONS
+   ========================================================== */
+
+.analytics-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.analytics-consent-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 15px;
+  background: var(--analytics-green);
+  border: 1px solid var(--analytics-green);
+  border-radius: 5px;
+  color: var(--analytics-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.analytics-consent-button:hover {
+  background: #15543e;
+  border-color: #15543e;
+}
+
+.analytics-consent-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.analytics-consent-settings {
+  grid-column: 1 / -1;
+  min-height: 40px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--analytics-border);
+  border-radius: 5px;
+  color: var(--analytics-green);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analytics-consent-settings:hover {
+  background: #edf0e8;
+  border-color: var(--analytics-green);
+}
+
+
+/* ==========================================================
+   12. PRIVACY PREFERENCES
+   ========================================================== */
+
+.analytics-preferences {
+  position: fixed;
+  z-index: 1600;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 47, 34, 0.45);
+  overflow-y: auto;
+}
+
+.analytics-preferences-panel {
+  box-sizing: border-box;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--analytics-paper);
+  border-top: 4px solid var(--analytics-gold);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(3, 47, 34, 0.2);
+}
+
+.analytics-preferences-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.analytics-preferences-header h2 {
+  margin: 0;
+  color: var(--analytics-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.analytics-preferences-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--analytics-border);
+  border-radius: 50%;
+  color: var(--analytics-green);
+  cursor: pointer;
+}
+
+.analytics-preferences-close:hover {
+  background: #edf0e8;
+}
+
+.analytics-preferences-close svg {
+  width: 17px;
+  height: 17px;
+}
+
+.analytics-preferences-panel > p {
+  margin: 0 0 20px;
+  color: var(--analytics-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================================
+   13. INDIVIDUAL PRIVACY OPTIONS
+   ========================================================== */
+
+.analytics-preference-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--analytics-border);
+}
+
+.analytics-preference-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.analytics-preference-copy h3 {
+  margin: 0 0 7px;
+  color: var(--analytics-green);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.analytics-preference-copy p {
+  margin: 0;
+  color: var(--analytics-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.analytics-preference-required {
+  color: var(--analytics-green);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   14. PRIVACY TOGGLE SWITCH
+   ========================================================== */
+
+.analytics-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 25px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.analytics-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.analytics-switch-track {
+  position: absolute;
+  inset: 0;
+  background: #bfc6c0;
+  border-radius: 30px;
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.analytics-switch-track::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  background: #ffffff;
+  border-radius: 50%;
+  content: "";
+  transition: transform 0.2s ease;
+}
+
+.analytics-switch input:checked
+  + .analytics-switch-track {
+  background: var(--analytics-green);
+}
+
+.analytics-switch input:checked
+  + .analytics-switch-track::before {
+  transform: translateX(19px);
+}
+
+.analytics-switch input:focus-visible
+  + .analytics-switch-track {
+  outline: 2px solid var(--analytics-gold);
+  outline-offset: 4px;
+}
+
+.analytics-switch input:disabled
+  + .analytics-switch-track {
+  opacity: 0.5;
+}
+
+
+/* ==========================================================
+   15. SAVE PRIVACY PREFERENCES
+   ========================================================== */
+
+.analytics-preferences-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.analytics-preferences-save {
+  min-height: 44px;
+  padding: 12px 20px;
+  background: var(--analytics-green);
+  border: 1px solid var(--analytics-green);
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analytics-preferences-save:hover {
+  background: #15543e;
+}
+
+
+/* ==========================================================
+   16. FOOTER PRIVACY SETTINGS LINK
+   ========================================================== */
+
+.analytics-privacy-link {
+  display: inline;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.analytics-privacy-link:hover {
+  color: var(--analytics-light-gold);
+}
+
+
+/* ==========================================================
+   17. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+  .analytics-stats {
+    gap: 8px 12px;
+    font-size: 11px;
+  }
+
+  .article-meta .analytics-stats {
+    gap: 8px 10px;
+    font-size: 10px;
+  }
+
+  .analytics-stat-icon svg,
+  .analytics-stat > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .article-meta .analytics-stat-icon svg,
+  .article-meta .analytics-stat > svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .journal-card .analytics-stats {
+    gap: 8px 12px;
+    font-size: 10px;
+  }
+
+  .featured-content .analytics-stats {
+    font-size: 11px;
+  }
+
+  .analytics-consent {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+  }
+
+  .analytics-consent h2 {
+    font-size: 22px;
+  }
+
+  .analytics-consent p {
+    font-size: 12px;
+  }
+
+  .analytics-consent-actions {
+    gap: 8px;
+  }
+
+  .analytics-consent-button {
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .analytics-preferences {
+    padding: 12px;
+  }
+
+  .analytics-preferences-panel {
+    padding: 22px;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .analytics-preferences-header h2 {
+    font-size: 23px;
+  }
+
+  .analytics-preference-item {
+    gap: 12px;
+  }
+
+  .analytics-preferences-save {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================================
+   18. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .analytics-stats *,
+  .analytics-consent *,
+  .analytics-preferences * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}
+
+
+/* ==========================================================
+   19. PRINT STYLES
+   ========================================================== */
+
+@media print {
+
+  .analytics-stats,
+  .analytics-popular-label,
+  .analytics-consent,
+  .analytics-preferences,
+  .analytics-privacy-link,
+  .analytics-status {
+    display: none !important;
+  }
+
+}

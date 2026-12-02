@@ -1,0 +1,287 @@
+
+{
+  "journal": {
+    "title": "Tea Journal",
+    "subtitle": "Exploring the world of tea, trade and technology.",
+    "previewMode": true,
+    "articlesPerPage": 3,
+    "initialVisibleArticles": 3,
+    "featuredArticleCount": 3,
+    "featuredRotationInterval": 7000,
+    "defaultSort": "latest",
+    "enableSearch": true,
+    "enableCategoryFilters": true,
+    "enableFeaturedCarousel": true,
+    "enableExpandableCollection": true,
+    "enableRelatedArticles": true,
+    "enableReadershipCounters": true,
+    "enableMostReadSorting": true,
+    "expandButtonLabel": "Explore More Articles",
+    "collapseButtonLabel": "Show Less",
+    "readMoreButtonLabel": "Read More",
+    "featuredArticleIds": [
+      "article-001",
+      "article-002",
+      "article-004"
+    ]
+  },
+
+  "categories": [
+    {
+      "id": "industry",
+      "name": "Industry Insights"
+    },
+    {
+      "id": "tea-knowledge",
+      "name": "Tea Knowledge"
+    },
+    {
+      "id": "global-trade",
+      "name": "Global Trade"
+    },
+    {
+      "id": "engineering",
+      "name": "Technology & Engineering"
+    },
+    {
+      "id": "sustainability",
+      "name": "Sustainability"
+    },
+    {
+      "id": "company-news",
+      "name": "Company News"
+    }
+  ],
+
+  "articles": [
+    {
+      "id": "article-001",
+      "slug": "kenyan-tea-highlands-to-world",
+      "title": "Kenya's Tea: From the Highlands to the World",
+      "category": "industry",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 5,
+      "image": "assets/images/journal/kenyan-tea-highlands.webp",
+      "imageAlt": "Editorial illustration of lush Kenyan highland tea plantations",
+      "url": "articles/kenyan-tea-highlands-to-world.html",
+      "excerpt": "Discover the journey of Kenyan tea from the country's fertile highlands to international markets, and explore the factors that contribute to its distinctive quality and global reputation.",
+      "tags": [
+        "Kenyan Tea",
+        "Tea Highlands",
+        "Tea Production",
+        "Tea Farming",
+        "Global Tea Trade",
+        "Tea Exports"
+      ],
+      "featured": true,
+      "featuredOrder": 1,
+      "displayOrder": 1,
+      "status": "preview",
+      "relatedArticles": [
+        "article-002",
+        "article-003",
+        "article-006"
+      ]
+    },
+
+    {
+      "id": "article-002",
+      "slug": "understanding-ctc-tea-grades",
+      "title": "Understanding Kenyan CTC Tea Grades: PF1, BP1, PD and D1",
+      "category": "tea-knowledge",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 6,
+      "image": "assets/images/journal/ctc-tea-grades.webp",
+      "imageAlt": "Illustrative presentation of different Kenyan CTC black tea grades",
+      "url": "articles/understanding-ctc-tea-grades.html",
+      "excerpt": "A practical guide to Kenyan CTC tea grades, their physical characteristics, brewing properties and considerations for international tea buyers.",
+      "tags": [
+        "CTC Tea",
+        "PF1",
+        "BP1",
+        "PD",
+        "D1",
+        "Tea Grades",
+        "Black Tea",
+        "Tea Sourcing"
+      ],
+      "featured": true,
+      "featuredOrder": 2,
+      "displayOrder": 2,
+      "status": "preview",
+      "relatedArticles": [
+        "article-001",
+        "article-003",
+        "article-005"
+      ]
+    },
+
+    {
+      "id": "article-003",
+      "slug": "direct-factory-access",
+      "title": "Why Direct Factory Access Matters in Tea Sourcing",
+      "category": "global-trade",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 4,
+      "image": "assets/images/journal/direct-factory-access.webp",
+      "imageAlt": "Editorial illustration of tea factory sourcing and commercial tea procurement",
+      "url": "articles/direct-factory-access.html",
+      "excerpt": "Explore how direct factory access can support sourcing transparency, quality assessment, supply relationships and informed purchasing decisions in the international tea trade.",
+      "tags": [
+        "Direct Factory Access",
+        "Tea Sourcing",
+        "Tea Procurement",
+        "Quality Assessment",
+        "Tea Factories",
+        "Global Trade"
+      ],
+      "featured": false,
+      "featuredOrder": 0,
+      "displayOrder": 4,
+      "status": "preview",
+      "relatedArticles": [
+        "article-001",
+        "article-002",
+        "article-006"
+      ]
+    },
+
+    {
+      "id": "article-004",
+      "slug": "future-of-tea-manufacturing",
+      "title": "The Future of Tea Manufacturing Technology",
+      "category": "engineering",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 6,
+      "image": "assets/images/journal/tea-manufacturing.webp",
+      "imageAlt": "Editorial illustration of modern industrial tea manufacturing machinery",
+      "url": "articles/future-of-tea-manufacturing.html",
+      "excerpt": "Explore emerging developments in tea processing machinery, factory automation, energy efficiency and the modernization of CTC and orthodox tea manufacturing.",
+      "tags": [
+        "Tea Manufacturing",
+        "Tea Machinery",
+        "Engineering",
+        "Industrial Automation",
+        "Energy Efficiency",
+        "CTC Processing",
+        "Orthodox Processing"
+      ],
+      "featured": true,
+      "featuredOrder": 3,
+      "displayOrder": 3,
+      "status": "preview",
+      "relatedArticles": [
+        "article-005",
+        "article-007",
+        "article-006"
+      ]
+    },
+
+    {
+      "id": "article-005",
+      "slug": "ctc-vs-orthodox-tea",
+      "title": "CTC vs Orthodox Tea: Understanding the Difference",
+      "category": "tea-knowledge",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 5,
+      "image": "assets/images/journal/ctc-vs-orthodox.webp",
+      "imageAlt": "Editorial comparison of granular CTC tea and rolled orthodox tea leaves",
+      "url": "articles/ctc-vs-orthodox-tea.html",
+      "excerpt": "Understand the differences between CTC and orthodox tea, from processing methods and leaf appearance to flavour profiles, brewing characteristics and market applications.",
+      "tags": [
+        "CTC Tea",
+        "Orthodox Tea",
+        "Tea Processing",
+        "Tea Manufacturing",
+        "Specialty Tea",
+        "Tea Machinery",
+        "Kenyan Tea"
+      ],
+      "featured": false,
+      "featuredOrder": 0,
+      "displayOrder": 5,
+      "status": "preview",
+      "relatedArticles": [
+        "article-002",
+        "article-004",
+        "article-001"
+      ]
+    },
+
+    {
+      "id": "article-006",
+      "slug": "kenya-global-tea-market",
+      "title": "Exploring Kenya's Opportunities in the Global Tea Market",
+      "category": "global-trade",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 6,
+      "image": "assets/images/journal/global-tea-market.webp",
+      "imageAlt": "Editorial illustration of international tea trade and export logistics",
+      "url": "articles/kenya-global-tea-market.html",
+      "excerpt": "An exploration of Kenya's position in international tea trade, market diversification, value addition and opportunities for stronger global commercial partnerships.",
+      "tags": [
+        "Global Tea Trade",
+        "Kenyan Tea",
+        "Export Markets",
+        "Market Diversification",
+        "Value Addition",
+        "East African Community",
+        "Commercial Partnerships"
+      ],
+      "featured": false,
+      "featuredOrder": 0,
+      "displayOrder": 6,
+      "status": "preview",
+      "relatedArticles": [
+        "article-001",
+        "article-003",
+        "article-007"
+      ]
+    },
+
+    {
+      "id": "article-007",
+      "slug": "sustainable-tea-production",
+      "title": "Sustainable Tea Production: A Greener Future for Kenyan Tea",
+      "category": "sustainability",
+      "author": "Bidii Tea Editorial",
+      "publishedDate": null,
+      "updatedDate": null,
+      "readingTime": 5,
+      "image": "assets/images/journal/sustainable-tea.webp",
+      "imageAlt": "Editorial illustration of tea plantations surrounded by natural vegetation",
+      "url": "articles/sustainable-tea-production.html",
+      "excerpt": "Discover the importance of responsible sourcing, environmental conservation, efficient resource management and sustainable agricultural practices in the future of Kenyan tea.",
+      "tags": [
+        "Sustainability",
+        "Responsible Sourcing",
+        "Climate Resilience",
+        "Biodiversity",
+        "Energy Efficiency",
+        "Sustainable Agriculture",
+        "Kenyan Tea"
+      ],
+      "featured": false,
+      "featuredOrder": 0,
+      "displayOrder": 7,
+      "status": "preview",
+      "relatedArticles": [
+        "article-001",
+        "article-004",
+        "article-006"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+
+/* ==========================================================
+   BIDII TEA — REUSABLE RUNNING UPDATES TICKER
+   Compatible with Journal, Homepage and other website pages
+   ========================================================== */
+
+
+/* ==========================================================
+   01. TICKER FOUNDATION
+   ========================================================== */
+
+.bidii-ticker {
+  --ticker-green: #073e2c;
+  --ticker-deep: #032f22;
+  --ticker-gold: #c79b3b;
+  --ticker-light-gold: #e7c26b;
+  --ticker-duration: 60s;
+
+  position: relative;
+  width: 100%;
+  background: var(--ticker-green);
+  color: #ffffff;
+  border-bottom: 1px solid var(--ticker-gold);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.bidii-ticker,
+.bidii-ticker * {
+  box-sizing: border-box;
+}
+
+.bidii-ticker[hidden] {
+  display: none !important;
+}
+
+.ticker-shell {
+  display: flex;
+  align-items: stretch;
+  width: min(1440px, 100%);
+  min-height: 42px;
+  margin-inline: auto;
+}
+
+
+/* ==========================================================
+   02. LATEST UPDATES LABEL
+   ========================================================== */
+
+.ticker-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 12px 22px;
+  background: var(--ticker-gold);
+  color: var(--ticker-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.ticker-label-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticker-label-icon svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+
+/* ==========================================================
+   03. SCROLLING VIEWPORT
+   ========================================================== */
+
+.ticker-viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: max-content;
+  will-change: transform;
+
+  animation: bidiiTickerScroll
+    var(--ticker-duration)
+    linear
+    infinite;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: max-content;
+}
+
+@keyframes bidiiTickerScroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* ==========================================================
+   04. INDIVIDUAL UPDATE HEADLINES
+   ========================================================== */
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ticker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.ticker-link:hover {
+  color: var(--ticker-light-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ticker-link:focus-visible {
+  color: var(--ticker-light-gold);
+  outline: 2px solid var(--ticker-light-gold);
+  outline-offset: -3px;
+}
+
+.ticker-separator {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-inline: 5px;
+  background: var(--ticker-gold);
+  transform: rotate(45deg);
+}
+
+
+/* ==========================================================
+   05. PLAYBACK CONTROLS
+   ========================================================== */
+
+.ticker-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 10px;
+  background: var(--ticker-deep);
+  border-left: 1px solid rgba(199, 155, 59, 0.35);
+}
+
+.ticker-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--ticker-light-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ticker-toggle:hover {
+  background: rgba(199, 155, 59, 0.12);
+  border-color: var(--ticker-gold);
+}
+
+.ticker-toggle:focus-visible {
+  outline: 2px solid var(--ticker-light-gold);
+  outline-offset: 2px;
+}
+
+.ticker-toggle svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   06. PAUSE AND INTERACTION STATES
+   ========================================================== */
+
+.bidii-ticker.is-paused .ticker-track,
+.bidii-ticker.is-hovered .ticker-track,
+.bidii-ticker.is-page-hidden .ticker-track,
+.bidii-ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+
+/* ==========================================================
+   07. STATIC AND ACCESSIBLE BROWSING MODE
+   ========================================================== */
+
+.bidii-ticker.is-static .ticker-viewport,
+.bidii-ticker.is-paused .ticker-viewport,
+.bidii-ticker:focus-within .ticker-viewport {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ticker-gold)
+    var(--ticker-green);
+}
+
+.bidii-ticker.is-static .ticker-track,
+.bidii-ticker.is-paused .ticker-track,
+.bidii-ticker:focus-within .ticker-track {
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+.bidii-ticker.is-static .ticker-group[aria-hidden="true"],
+.bidii-ticker.is-paused .ticker-group[aria-hidden="true"],
+.bidii-ticker:focus-within .ticker-group[aria-hidden="true"] {
+  display: none;
+}
+
+
+/* ==========================================================
+   08. LOADING AND FALLBACK STATES
+   ========================================================== */
+
+.ticker-message {
+  display: block;
+  padding: 10px 18px;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bidii-ticker.is-loading .ticker-controls {
+  display: none;
+}
+
+
+/* ==========================================================
+   09. TABLET RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 850px) {
+
+  .ticker-shell {
+    min-height: 40px;
+  }
+
+  .ticker-label {
+    padding: 10px 16px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .ticker-link {
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+
+  .ticker-controls {
+    padding-inline: 7px;
+  }
+
+}
+
+
+/* ==========================================================
+   10. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+  .ticker-shell {
+    min-height: 38px;
+  }
+
+  .ticker-label {
+    gap: 5px;
+    padding: 10px;
+    font-size: 9px;
+    letter-spacing: 0.03em;
+  }
+
+  .ticker-label-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ticker-link {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .ticker-separator {
+    width: 5px;
+    height: 5px;
+  }
+
+  .ticker-controls {
+    padding-inline: 5px;
+  }
+
+  .ticker-toggle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ticker-toggle svg {
+    width: 13px;
+    height: 13px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .ticker-label-icon {
+    display: none;
+  }
+
+  .ticker-label {
+    padding-inline: 8px;
+  }
+
+}
+
+
+/* ==========================================================
+   11. REDUCED MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bidii-ticker *,
+  .bidii-ticker *::before,
+  .bidii-ticker *::after {
+    transition: none !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .ticker-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+
+}
+
+
+/* ==========================================================
+   12. PRINT STYLES
+   ========================================================== */
+
+@media print {
+
+  .bidii-ticker {
+    display: none !important;
+  }
+
+}

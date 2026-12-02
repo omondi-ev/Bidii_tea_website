@@ -1,0 +1,51 @@
+
+{
+  "enabled": true,
+  "label": "LATEST UPDATES",
+  "speed": 45,
+  "pauseOnHover": true,
+  "updates": [
+    {
+      "id": "update-001",
+      "category": "Tea Trading",
+      "headline": "Direct Factory Access Across Kenya and the East African Community",
+      "url": "products.html",
+      "active": true
+    },
+    {
+      "id": "update-002",
+      "category": "Tea Knowledge",
+      "headline": "Explore Kenyan CTC Tea Grades: PF1, BP1, PD and D1",
+      "url": "products.html",
+      "active": true
+    },
+    {
+      "id": "update-003",
+      "category": "Engineering",
+      "headline": "Exploring International Partnerships in CTC and Orthodox Tea Machinery",
+      "url": "services.html#tea-engineering",
+      "active": true
+    },
+    {
+      "id": "update-004",
+      "category": "Global Trade",
+      "headline": "Connecting International Buyers with Kenyan Tea",
+      "url": "services.html#tea-trading",
+      "active": true
+    },
+    {
+      "id": "update-005",
+      "category": "Tea Journal",
+      "headline": "Discover Tea Industry Insights, Knowledge and Technology",
+      "url": "journal.html",
+      "active": true
+    },
+    {
+      "id": "update-006",
+      "category": "Business Opportunities",
+      "headline": "International Tea Buyers and Machinery Manufacturers — Let's Talk",
+      "url": "contact.html",
+      "active": true
+    }
+  ]
+}

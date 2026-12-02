@@ -1,0 +1,107 @@
+
+{
+  "version": "1.0.0",
+  "site": {
+    "name": "Bidii Tea",
+    "domain": "bidiitea.com",
+    "environment": "development"
+  },
+  "analytics": {
+    "enabled": false,
+    "debug": true,
+    "trackPageViews": true,
+    "trackArticleViews": true,
+    "trackArticleReads": true,
+    "trackCompletedReads": true,
+    "trackReadingTime": true,
+    "trackScrollDepth": true,
+    "trackArticleShares": true,
+    "trackInquiryClicks": true,
+    "trackWhatsAppClicks": true,
+    "trackOutboundLinks": true
+  },
+  "readership": {
+    "minimumActiveSeconds": 30,
+    "minimumScrollPercentage": 50,
+    "completionScrollPercentage": 90,
+    "minimumCompletionSeconds": 60,
+    "completionReadingTimeRatio": 0.4,
+    "deduplicateViewsPerSession": true,
+    "deduplicateReadsPerSession": true,
+    "deduplicateCompletionsPerSession": true,
+    "pauseWhenTabHidden": true,
+    "pauseWhenWindowUnfocused": true,
+    "idleTimeoutSeconds": 60,
+    "heartbeatIntervalSeconds": 5,
+    "sessionTimeoutMinutes": 30,
+    "scrollMilestones": [
+      25,
+      50,
+      75,
+      90,
+      100
+    ]
+  },
+  "publicCounters": {
+    "enabled": false,
+    "showArticleViews": true,
+    "showArticleReads": true,
+    "showCompletedReads": false,
+    "showOnArticleCards": true,
+    "showOnArticlePages": true,
+    "enableMostReadSorting": true,
+    "hideWhenUnavailable": true,
+    "minimumDisplayCount": 0,
+    "refreshIntervalSeconds": 60,
+    "numberFormat": "standard"
+  },
+  "providers": {
+    "supabase": {
+      "enabled": false,
+      "projectUrl": "",
+      "publishableKey": "",
+      "trackingEndpoint": "",
+      "statisticsEndpoint": "",
+      "requestTimeoutMilliseconds": 8000
+    },
+    "googleAnalytics": {
+      "enabled": false,
+      "measurementId": "",
+      "sendAutomaticPageView": false,
+      "debugMode": false
+    }
+  },
+  "events": {
+    "pageView": "page_view",
+    "articleView": "article_view",
+    "articleRead": "article_read",
+    "articleCompleted": "article_completed",
+    "articleShare": "article_share",
+    "articleScroll": "article_scroll",
+    "readingTime": "article_reading_time",
+    "inquiryClick": "inquiry_click",
+    "whatsappClick": "whatsapp_click",
+    "outboundClick": "outbound_click"
+  },
+  "privacy": {
+    "requireConsent": true,
+    "defaultConsent": false,
+    "respectGlobalPrivacyControl": true,
+    "respectDoNotTrack": true,
+    "collectPersonalInformation": false,
+    "collectFormValues": false,
+    "collectPreciseLocation": false,
+    "collectDeviceFingerprint": false,
+    "consentStorageKey": "bidii_analytics_consent",
+    "sessionStorageKey": "bidii_analytics_session"
+  },
+  "security": {
+    "allowedArticleIdPattern": "^[a-zA-Z0-9_-]{1,100}$",
+    "maximumEventPayloadBytes": 4096,
+    "maximumRetryAttempts": 2,
+    "retryDelayMilliseconds": 1500,
+    "enableClientValidation": true,
+    "requireServerValidation": true,
+    "requireServerRateLimiting": true
+  }
+}
