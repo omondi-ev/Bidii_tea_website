@@ -1,0 +1,202 @@
+﻿{
+    "version":  "1.1.0",
+    "business":  {
+                     "name":  "Bidii Tea",
+                     "registeredCompany":  "Bidii Trends Engineering Ltd",
+                     "tagline":  "Direct Factory Access Across Kenya and the East African Community",
+                     "email":  "exports@bidiitea.com",
+                     "phone":  {
+                                   "display":  "+254 722 900 950",
+                                   "international":  "+254722900950"
+                               },
+                     "whatsapp":  {
+                                      "enabled":  false,
+                                      "number":  "",
+                                      "defaultMessage":  "Hello Bidii Tea, I would like to make a business enquiry."
+                                  },
+                     "address":  {
+                                     "building":  "Red Heron Centre",
+                                     "town":  "Kitengela",
+                                     "country":  "Kenya",
+                                     "mapUrl":  ""
+                                 },
+                     "businessHours":  {
+                                           "enabled":  false,
+                                           "timezone":  "Africa/Nairobi",
+                                           "schedule":  [
+
+                                                        ]
+                                       },
+                     "website":  "https://bidiitea.com"
+                 },
+    "enquiryCategories":  [
+                              {
+                                  "id":  "tea",
+                                  "label":  "Tea Buying \u0026 Export",
+                                  "icon":  "leaf",
+                                  "formTitle":  "Tell us your tea requirements",
+                                  "submitLabel":  "Send Quotation Request",
+                                  "emailSubject":  "New Tea Buying and Export Enquiry",
+                                  "enabled":  true
+                              },
+                              {
+                                  "id":  "samples",
+                                  "label":  "Tea Samples",
+                                  "icon":  "cup",
+                                  "formTitle":  "Request tea samples",
+                                  "submitLabel":  "Send Sample Request",
+                                  "emailSubject":  "New Tea Sample Request",
+                                  "enabled":  true
+                              },
+                              {
+                                  "id":  "gifts",
+                                  "label":  "Gift Collections",
+                                  "icon":  "gift",
+                                  "formTitle":  "Tell us about your gifting requirements",
+                                  "submitLabel":  "Send Gift Enquiry",
+                                  "emailSubject":  "New Gift Collection Enquiry",
+                                  "enabled":  true
+                              },
+                              {
+                                  "id":  "engineering",
+                                  "label":  "Engineering Partnerships",
+                                  "icon":  "settings",
+                                  "formTitle":  "Explore engineering collaboration",
+                                  "submitLabel":  "Send Engineering Enquiry",
+                                  "emailSubject":  "New Engineering Partnership Enquiry",
+                                  "enabled":  true
+                              },
+                              {
+                                  "id":  "partnerships",
+                                  "label":  "Business Partnerships",
+                                  "icon":  "handshake",
+                                  "formTitle":  "Let\u0027s explore business opportunities",
+                                  "submitLabel":  "Send Partnership Enquiry",
+                                  "emailSubject":  "New Business Partnership Enquiry",
+                                  "enabled":  true
+                              },
+                              {
+                                  "id":  "general",
+                                  "label":  "General Enquiry",
+                                  "icon":  "message",
+                                  "formTitle":  "How can we assist you?",
+                                  "submitLabel":  "Send Enquiry",
+                                  "emailSubject":  "New General Website Enquiry",
+                                  "enabled":  true
+                              }
+                          ],
+    "teaGrades":  [
+                      {
+                          "id":  "pf1",
+                          "label":  "PF1",
+                          "fullName":  "Pekoe Fannings 1",
+                          "category":  "CTC"
+                      },
+                      {
+                          "id":  "bp1",
+                          "label":  "BP1",
+                          "fullName":  "Broken Pekoe 1",
+                          "category":  "CTC"
+                      },
+                      {
+                          "id":  "pd",
+                          "label":  "PD",
+                          "fullName":  "Pekoe Dust",
+                          "category":  "CTC"
+                      },
+                      {
+                          "id":  "d1",
+                          "label":  "D1",
+                          "fullName":  "Dust 1",
+                          "category":  "CTC"
+                      },
+                      {
+                          "id":  "orthodox",
+                          "label":  "Orthodox",
+                          "fullName":  "Orthodox Tea",
+                          "category":  "Orthodox"
+                      },
+                      {
+                          "id":  "specialty",
+                          "label":  "Specialty",
+                          "fullName":  "Specialty Tea",
+                          "category":  "Specialty"
+                      },
+                      {
+                          "id":  "multiple",
+                          "label":  "Not Sure Yet",
+                          "fullName":  "Multiple Grades or Assistance Required",
+                          "category":  "Other"
+                      }
+                  ],
+    "packagingOptions":  [
+                             "Bulk supply",
+                             "Retail packs",
+                             "Custom packaging",
+                             "To be discussed"
+                         ],
+    "purchaseFrequency":  [
+                              "One-time purchase",
+                              "Monthly supply",
+                              "Quarterly supply",
+                              "Long-term supply arrangement",
+                              "To be discussed"
+                          ],
+    "giftOptions":  [
+                        "Corporate gifts",
+                        "Personal gifts",
+                        "Events and special occasions",
+                        "Customized gift collections"
+                    ],
+    "engineeringOptions":  [
+                               "CTC tea machinery",
+                               "Orthodox tea machinery",
+                               "International manufacturer collaboration",
+                               "Factory modernization and technology",
+                               "Other engineering opportunities"
+                           ],
+    "partnershipOptions":  [
+                               "International distribution",
+                               "Wholesale distribution",
+                               "Tea sourcing and supply",
+                               "International market representation",
+                               "Strategic business collaboration",
+                               "Other partnership opportunities"
+                           ],
+    "form":  {
+                 "provider":  "php-smtp",
+                 "endpoint":  "https://bidiitea.com/api/contact.php",
+                 "deliveryVerified":  true,
+                 "captcha":  false,
+                 "honeypot":  true,
+                 "requireConsent":  true,
+                 "maximumMessageLength":  3000,
+                 "maximumNameLength":  120,
+                 "maximumCompanyLength":  150,
+                 "preventDuplicateSubmission":  true,
+                 "defaultCategory":  "tea"
+             },
+    "features":  {
+                     "runningTicker":  true,
+                     "dynamicEnquiryForms":  true,
+                     "multipleTeaGradeSelection":  true,
+                     "productPreselection":  true,
+                     "categoryPreselection":  true,
+                     "liveValidation":  true,
+                     "characterCounter":  true,
+                     "copyContactDetails":  true,
+                     "smartWhatsAppEnquiries":  false,
+                     "interactiveFAQs":  true,
+                     "officeMap":  false,
+                     "businessHoursIndicator":  false,
+                     "enquiryAnalytics":  false
+                 },
+    "privacy":  {
+                    "collectOnlyEnquiryInformation":  true,
+                    "storeFormDataLocally":  false,
+                    "collectPaymentInformation":  false,
+                    "collectIdentificationDocuments":  false,
+                    "consentText":  "I agree to be contacted by Bidii Tea regarding this enquiry.",
+                    "notice":  "Your information will be used to respond to your enquiry. Please do not submit sensitive personal information, payment details or identification documents."
+                }
+}
