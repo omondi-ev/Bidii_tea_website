@@ -420,22 +420,25 @@ html { scroll-padding-top: var(--bidii-ticker-height, 0px); }
 .article-page .article-sidebar { top: calc(24px + var(--bidii-ticker-height, 0px)); max-height: calc(100vh - 48px - var(--bidii-ticker-height, 0px)); }
 @media print { .bidii-sticky-ticker { display: none !important; } }
 
-/* Persistent top navigation: shared by all pages. */
+/* Navigation scrolls with the document; only the ticker stays sticky. */
 body > .bidii-header, body > .about-header {
-  position: sticky;
-  top: var(--bidii-ticker-height, 0px);
-  z-index: 990;
+  position: relative;
+  inset: auto;
+  z-index: 30;
 }
 body > .bidii-header-home {
-  inset: auto;
-  top: var(--bidii-ticker-height, 0px);
   background: #073e2c;
   margin-bottom: calc(-1 * var(--bidii-header-height, 0px));
 }
-html { scroll-padding-top: calc(var(--bidii-ticker-height, 0px) + var(--bidii-header-height, 0px) + 8px); }
-.article-page .article-progress { top: calc(var(--bidii-ticker-height, 0px) + var(--bidii-header-height, 0px)); }
-.article-page .article-sidebar { top: calc(24px + var(--bidii-ticker-height, 0px) + var(--bidii-header-height, 0px)); max-height: calc(100vh - 48px - var(--bidii-ticker-height, 0px) - var(--bidii-header-height, 0px)); }
+body > .bidii-header-home .bidii-nav-shell {
+  min-height: 76px;
+  padding-block: 4px;
+}
+body > .bidii-header-home .bidii-nav-brand { width: 125px; }
+body > .bidii-header-home .bidii-nav-brand img { max-height: 68px; }
+html { scroll-padding-top: calc(var(--bidii-ticker-height, 0px) + 8px); }
 @media (max-width:1050px) {
+  body > .bidii-header-home .bidii-nav-brand { width: 112px; }
   .bidii-header .bidii-navigation { max-height: min(70vh, calc(100dvh - var(--bidii-ticker-height, 0px) - var(--bidii-header-height, 0px) - 12px)); }
 }
 @media print { body > .bidii-header, body > .about-header { position: static; margin-bottom: 0; } }

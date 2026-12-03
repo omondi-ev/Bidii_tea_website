@@ -3,7 +3,7 @@
   "journal": {
     "title": "Tea Journal",
     "subtitle": "Exploring the world of tea, trade and technology.",
-    "previewMode": true,
+    "previewMode": false,
     "articlesPerPage": 3,
     "initialVisibleArticles": 3,
     "featuredArticleCount": 3,
@@ -78,7 +78,7 @@
       "featured": true,
       "featuredOrder": 1,
       "displayOrder": 1,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-002",
         "article-003",
@@ -112,7 +112,7 @@
       "featured": true,
       "featuredOrder": 2,
       "displayOrder": 2,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-001",
         "article-003",
@@ -144,7 +144,7 @@
       "featured": false,
       "featuredOrder": 0,
       "displayOrder": 4,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-001",
         "article-002",
@@ -177,7 +177,7 @@
       "featured": true,
       "featuredOrder": 3,
       "displayOrder": 3,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-005",
         "article-007",
@@ -210,7 +210,7 @@
       "featured": false,
       "featuredOrder": 0,
       "displayOrder": 5,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-002",
         "article-004",
@@ -243,7 +243,7 @@
       "featured": false,
       "featuredOrder": 0,
       "displayOrder": 6,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-001",
         "article-003",
@@ -276,7 +276,7 @@
       "featured": false,
       "featuredOrder": 0,
       "displayOrder": 7,
-      "status": "preview",
+      "status": "published",
       "relatedArticles": [
         "article-001",
         "article-004",
