@@ -193,6 +193,11 @@
        02. APPLICATION STATE
        ===================================================== */
 
+    let cleanup = () => {};
+    window.BidiiContact = { init() { this.destroy(); cleanup = mount(); }, destroy() { cleanup(); cleanup = () => {}; } };
+    function mount() {
+    if (!document.body.classList.contains('contact-page')) return () => {};
+    const controller = new AbortController();
     const state = {
         config: fallbackConfig,
         activeCategory: "tea",
@@ -214,7 +219,7 @@
         try {
             const response = await fetch(configURL, {
                 cache: "no-cache",
-                credentials: "same-origin"
+                credentials: "same-origin", signal: controller.signal
             });
 
             if (!response.ok) {
@@ -835,6 +840,26 @@
             selectCategory(selectedCategory);
         }
 
+        if (state.activeCategory === "gifts" && requestedCategory === "gifts") {
+            const occasion = params.get("occasion");
+            const types = {"Corporate Gifting":"Corporate gifts", "Personal Gifting":"Personal gifts", "Celebrations":"Events and special occasions", "Festive Gifting":"Events and special occasions"};
+            const tea = params.get("gift_tea");
+            const range = params.get("gift_range");
+            if (Object.hasOwn(types, occasion)) {
+                $("#gift-type").value = types[occasion];
+                $("#gift-branding").value = params.get("gift_personal") === "yes" ? "Interested" : "";
+                const message = $("textarea[name=message]");
+                const lines = ["Occasion: " + occasion];
+                if (["Kenyan CTC black tea","Orthodox tea","Specialty tea","Help me choose"].includes(tea)) lines.push("Tea preference: " + tea);
+                if (["1–10","11–49","50–100","100+"].includes(range)) lines.push("Estimated quantity: " + range + " (exact quantity to be confirmed)");
+                if (params.get("gift_personal") === "yes") lines.push("Personalised branding or messaging requested.");
+                const requirements = (params.get("gift_requirements") || "").trim().slice(0, 500);
+                if (requirements) lines.push("Additional requirements: " + requirements);
+                if (message && !message.value) message.value = lines.join("\n");
+                updateCharacterCounter();
+            }
+        }
+
         if (
             grade
             && state.config.features.productPreselection
@@ -1279,6 +1304,7 @@
                         : state.config.business.phone.international;
 
                 const copied = await copyText(value);
+                if (controller.signal.aborted) return;
 
                 clearTimeout(state.copyTimeout);
 
@@ -1886,6 +1912,7 @@
        ===================================================== */
 
     function updateBackToTop() {
+        if (controller.signal.aborted) return;
         if (elements.backTop) {
             elements.backTop.hidden =
                 window.scrollY < 500;
@@ -1912,7 +1939,7 @@
                     updateBackToTop
                 );
             },
-            { passive: true }
+            { passive: true, signal: controller.signal }
         );
 
         elements.backTop.addEventListener(
@@ -1951,6 +1978,7 @@
         collectElements();
 
         state.config = await loadConfiguration();
+        if (controller.signal.aborted) return;
 
         renderBusinessInformation();
 
@@ -1978,7 +2006,7 @@
 
         initializeSubmission();
 
-        initializeNavigation();
+        // Shared navigation owns the header.
 
         initializeBackToTop();
 
@@ -1999,15 +2027,8 @@
         );
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialize,
-            { once: true }
-        );
-
-    } else {
-        initialize();
+    initialize();
+    return () => { controller.abort(); clearTimeout(state.copyTimeout); clearInterval(state.hoursInterval); };
     }
 
 })();

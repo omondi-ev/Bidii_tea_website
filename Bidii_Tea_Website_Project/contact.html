@@ -18,10 +18,15 @@
     <link rel="stylesheet" href="css/contact-page.css">
 
     <script src="js/ticker.js" defer></script>
-    <script src="js/contact.js" defer></script>
     <script src="js/whatsapp-widget.js" defer></script>
   <link rel="stylesheet" href="css/navigation.css">
   <script src="js/navigation.js" defer></script>
+<script src="js/services.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/gifts.js" defer></script>
+<script src="js/journal.js" defer></script>
+<script src="js/contact.js" defer></script>
+<script src="js/partial-navigation.js" defer></script>
 </head>
 
 <body class="contact-page">
@@ -34,7 +39,24 @@
 
     <!-- SVG icon library -->
 
-    <svg xmlns="http://www.w3.org/2000/svg"
+    
+
+    <!-- Main navigation -->
+
+    <header class="bidii-header bidii-header-inner" data-bidii-header>
+  <div class="bidii-nav-shell">
+    <a class="bidii-nav-brand" href="index.html" aria-label="Bidii Tea homepage"><img src="assets/images/brand/bidii-logo-transparent.png" alt="Bidii Tea official logo" width="160" height="112"></a>
+    <button class="bidii-menu-button" type="button" aria-controls="bidii-navigation" aria-expanded="false" aria-label="Open menu" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav class="bidii-navigation" id="bidii-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="gifts.html">Gift Collections</a><a href="services.html">Services</a><a href="team.html">Our Team</a><a href="journal.html">Tea Journal</a><a href="contact.html" aria-current="page">Contact Us</a><a class="bidii-nav-cta" href="contact.html#quote">Let's Talk <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+
+    <!-- Running updates ticker -->
+
+    
+
+    <main id="main">
+<svg xmlns="http://www.w3.org/2000/svg"
          width="0" height="0"
          aria-hidden="true"
          style="position:absolute;overflow:hidden">
@@ -126,22 +148,6 @@
         </symbol>
 
     </svg>
-
-    <!-- Main navigation -->
-
-    <header class="bidii-header bidii-header-inner" data-bidii-header>
-  <div class="bidii-nav-shell">
-    <a class="bidii-nav-brand" href="index.html" aria-label="Bidii Tea homepage"><img src="assets/images/brand/bidii-logo-transparent.png" alt="Bidii Tea official logo" width="160" height="112"></a>
-    <button class="bidii-menu-button" type="button" aria-controls="bidii-navigation" aria-expanded="false" aria-label="Open menu" hidden>Menu <span aria-hidden="true">☰</span></button>
-    <nav class="bidii-navigation" id="bidii-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="gifts.html">Gift Collections</a><a href="services.html">Services</a><a href="team.html">Our Team</a><a href="journal.html">Tea Journal</a><a href="contact.html" aria-current="page">Contact Us</a><a class="bidii-nav-cta" href="contact.html#quote">Let's Talk <span aria-hidden="true">↗</span></a></nav>
-  </div>
-</header>
-
-    <!-- Running updates ticker -->
-
-    
-
-    <main id="main">
 
         <!-- Contact introduction -->
 
@@ -1510,7 +1516,19 @@
 
         </section>
 
-    </main>
+    <button type="button"
+            class="contact-back-top"
+            id="contact-back-top"
+            aria-label="Back to top"
+            title="Back to top"
+            hidden>
+
+        <svg aria-hidden="true">
+            <use href="#icon-up"></use>
+        </svg>
+
+    </button>
+</main>
 
     <!-- Shared footer -->
 
@@ -1526,18 +1544,7 @@
 
     <!-- Back to top -->
 
-    <button type="button"
-            class="contact-back-top"
-            id="contact-back-top"
-            aria-label="Back to top"
-            title="Back to top"
-            hidden>
-
-        <svg aria-hidden="true">
-            <use href="#icon-up"></use>
-        </svg>
-
-    </button>
+    
 
 </body>
 </html>

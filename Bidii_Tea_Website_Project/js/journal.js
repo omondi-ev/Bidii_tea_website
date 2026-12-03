@@ -18,6 +18,12 @@
     projectRoot
   );
 
+  let cleanup = () => {};
+  window.BidiiJournal = { destroy() { cleanup(); cleanup = () => {}; }, init() { this.destroy(); cleanup = mount(); } };
+  function mount() {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  function listen(target, type, handler, options = {}) { target.addEventListener(type, handler, {...options, signal}); }
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
@@ -379,7 +385,7 @@
     try {
       const response = await fetch(catalogueURL.href, {
         cache: "no-cache",
-        credentials: "same-origin"
+        credentials: "same-origin", signal
       });
 
       if (!response.ok) {
@@ -389,6 +395,7 @@
       }
 
       const data = await response.json();
+      if (signal.aborted) return;
 
       if (!data || !Array.isArray(data.articles)) {
         throw new Error(
@@ -496,6 +503,7 @@
       setHidden(elements.loading, true);
 
     } catch (error) {
+      if (signal.aborted) return;
       console.error(
         "Bidii Tea Journal:",
         error
@@ -1080,7 +1088,7 @@
 
   function canRotateCarousel() {
     return (
-      state.featuredArticles.length > 1 &&
+      !signal.aborted && state.featuredArticles.length > 1 &&
       !state.carouselPaused &&
       !state.carouselHovered &&
       !state.carouselFocused &&
@@ -1996,7 +2004,7 @@
       );
     }
 
-    document.addEventListener(
+    listen(document,
       "visibilitychange",
       () => {
         if (document.hidden) {
@@ -2008,7 +2016,7 @@
       }
     );
 
-    reducedMotion.addEventListener(
+    listen(reducedMotion,
       "change",
       () => {
         updatePauseButton();
@@ -2094,7 +2102,7 @@
       );
     }
 
-    window.addEventListener(
+    listen(window,
       "bidii:statistics-updated",
       (event) => {
         if (
@@ -2221,7 +2229,7 @@
       scheduled = false;
     }
 
-    window.addEventListener(
+    listen(window,
       "scroll",
       () => {
         if (!scheduled) {
@@ -2274,9 +2282,9 @@
       return;
     }
 
-    initializeNavigation();
+    // Shared navigation owns the header.
 
-    initializeFooter();
+    // Shared navigation owns the footer.
 
     initializeBackToTop();
 
@@ -2288,17 +2296,7 @@
   }
 
 
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initializeJournal,
-      {
-        once: true
-      }
-    );
-
-  } else {
-    initializeJournal();
+  initializeJournal();
+  return () => { controller.abort(); stopCarousel(); };
   }
-
 })();

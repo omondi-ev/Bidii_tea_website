@@ -1,6 +1,12 @@
-
-document.addEventListener('DOMContentLoaded', () => {
-  const tabs = [...document.querySelectorAll('[data-tab]')];
+(() => {
+  let cleanup = () => {};
+  window.BidiiProducts = {
+    destroy() { cleanup(); cleanup = () => {}; },
+    init() {
+      this.destroy();
+      const scope = document.querySelector("main");
+      if (!scope) return;
+  const tabs = [...scope.querySelectorAll('[data-tab]')];
 
   const setActive = () => {
     const hash = location.hash.slice(1);
@@ -21,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('hashchange', setActive);
+  cleanup = () => window.removeEventListener('hashchange', setActive);
   setActive();
 
   const select = document.getElementById('tea-grade');
@@ -41,4 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-});
+    }
+  };
+})();
