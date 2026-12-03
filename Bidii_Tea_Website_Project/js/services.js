@@ -1,99 +1,11 @@
-
-/* ==========================================================
-   BIDII TEA — SERVICES & PARTNERSHIPS
-   Dedicated Services Page JavaScript
-   ========================================================== */
-
-"use strict";
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* ========================================================
-     01. MOBILE NAVIGATION
-     ======================================================== */
-
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navigation = document.getElementById("about-navigation");
-
-  if (menuToggle && navigation) {
-
-    function closeMenu() {
-      navigation.classList.remove("is-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open menu");
-    }
-
-    menuToggle.addEventListener("click", function () {
-
-      const isOpen = navigation.classList.toggle("is-open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close menu" : "Open menu"
-      );
-
-    });
-
-    navigation.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", closeMenu);
-
-    });
-
-    document.addEventListener("click", function (event) {
-
-      if (
-        !navigation.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-
-    });
-
-    document.addEventListener("keydown", function (event) {
-
-      if (
-        event.key === "Escape" &&
-        navigation.classList.contains("is-open")
-      ) {
-        closeMenu();
-        menuToggle.focus();
-      }
-
-    });
-
-    window.addEventListener("resize", function () {
-
-      if (window.innerWidth > 850) {
-        closeMenu();
-      }
-
-    });
-
-  }
-
-
-  /* ========================================================
-     02. AUTOMATIC FOOTER YEAR
-     ======================================================== */
-
-  const footerYear = document.getElementById("about-year");
-
-  if (footerYear) {
-    footerYear.textContent = new Date().getFullYear();
-  }
-
-
-  /* ========================================================
-     03. SERVICE ADVERTISING CAROUSEL
-     ======================================================== */
-
+/* Services carousel: reusable lifecycle for normal and partial navigation. */
+(() => {
+  "use strict";
+  let cleanup = () => {};
+  window.BidiiServices = {
+    destroy() { cleanup(); cleanup = () => {}; },
+    init() {
+      this.destroy();
   const carousel = document.getElementById("service-carousel");
 
   if (!carousel) {
@@ -541,11 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.addEventListener(
     "visibilitychange",
-    function () {
-
-      refreshRotation();
-
-    }
+    refreshRotation
   );
 
 
@@ -585,10 +493,18 @@ document.addEventListener("DOMContentLoaded", function () {
      17. INITIALIZE SERVICES CAROUSEL
      ======================================================== */
 
+  cleanup = () => {
+    stopRotation();
+    document.removeEventListener("visibilitychange", refreshRotation);
+    if (reducedMotion.removeEventListener) reducedMotion.removeEventListener("change", handleMotionPreference);
+    else if (reducedMotion.removeListener) reducedMotion.removeListener(handleMotionPreference);
+  };
   showSlide(0);
 
   updatePauseButton();
 
   refreshRotation();
 
-});
+    }
+  };
+})();

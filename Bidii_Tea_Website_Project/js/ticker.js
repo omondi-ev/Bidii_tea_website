@@ -859,3 +859,23 @@
   }
 
 })();
+
+/* Measure the strip after asynchronous headline loading. */
+(() => {
+  const strip = document.querySelector('.bidii-sticky-ticker');
+  if (!strip) return;
+  const measure = () => document.documentElement.style.setProperty('--bidii-ticker-height', `${strip.offsetHeight}px`);
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(strip);
+  else { new MutationObserver(measure).observe(strip, { subtree: true, attributes: true, childList: true }); window.addEventListener('resize', measure); }
+})();
+
+/* Keep sticky offsets synchronized with the actual header size. */
+(() => {
+  const header = document.querySelector('body > .bidii-header, body > .about-header');
+  if (!header) return;
+  const measure = () => document.documentElement.style.setProperty('--bidii-header-height', `${header.offsetHeight}px`);
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+  else window.addEventListener('resize', measure);
+})();

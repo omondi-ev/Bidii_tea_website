@@ -79,11 +79,15 @@
 
   <script src="../js/whatsapp-widget.js" defer></script>
 
+  <link rel="stylesheet" href="../css/navigation.css">
+  <script src="../js/navigation.js" defer></script>
 </head>
 
 
 <body class="article-page"
       data-article-id="article-001">
+<div class="bidii-sticky-ticker"><div class="bidii-ticker" data-bidii-ticker hidden></div></div>
+
 
 
   <!-- ======================================================
@@ -110,80 +114,20 @@
        MAIN WEBSITE HEADER
        ====================================================== -->
 
-  <header class="about-header">
-
-    <div class="about-shell header-inner">
-
-      <a class="about-brand"
-         href="../index.html"
-         aria-label="Bidii Tea homepage">
-
-        <img
-          src="../assets/images/brand/bidii-logo-transparent.png"
-          alt="Bidii Tea official logo"
-          width="160"
-          height="112">
-
-      </a>
-
-      <button class="menu-toggle"
-              type="button"
-              aria-controls="about-navigation"
-              aria-expanded="false"
-              aria-label="Open menu">
-
-        &#9776; <span>Menu</span>
-
-      </button>
-
-      <nav class="about-nav"
-           id="about-navigation"
-           aria-label="Main navigation">
-
-        <a href="../index.html">Home</a>
-
-        <a href="../about.html">About Us</a>
-
-        <a href="../products.html">Products</a>
-
-        <a href="../gifts.html">Gift Collections</a>
-
-        <a href="../services.html">Services</a>
-
-        <a href="../team.html">Our Team</a>
-
-        <a href="../journal.html"
-           aria-current="true">
-
-          Tea Journal
-
-        </a>
-
-        <a href="../contact.html">Contact Us</a>
-
-        <a class="nav-cta" href="../contact.html">
-
-          Let's Talk
-
-          <span aria-hidden="true">&#8599;</span>
-
-        </a>
-
-      </nav>
-
-    </div>
-
-  </header>
+  <header class="bidii-header bidii-header-inner" data-bidii-header>
+  <div class="bidii-nav-shell">
+    <a class="bidii-nav-brand" href="../index.html" aria-label="Bidii Tea homepage"><img src="../assets/images/brand/bidii-logo-transparent.png" alt="Bidii Tea official logo" width="160" height="112"></a>
+    <button class="bidii-menu-button" type="button" aria-controls="bidii-navigation" aria-expanded="false" aria-label="Open menu" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav class="bidii-navigation" id="bidii-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../about.html">About Us</a><a href="../products.html">Our Products</a><a href="../gifts.html">Gift Collections</a><a href="../services.html">Services</a><a href="../team.html">Our Team</a><a href="../journal.html" aria-current="page">Tea Journal</a><a href="../contact.html">Contact Us</a><a class="bidii-nav-cta" href="../contact.html#quote">Let's Talk <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
 
 
   <!-- ======================================================
        RUNNING NEWS AND UPDATES TICKER
        ====================================================== -->
 
-  <div class="bidii-ticker"
-       data-bidii-ticker
-       hidden>
-  </div>
+  
 
 
   <!-- ======================================================
@@ -1384,35 +1328,15 @@
        WEBSITE FOOTER
        ====================================================== -->
 
-  <footer class="about-footer">
-
-    <div class="about-shell footer-inner">
-
-      <p>
-
-        &copy; <span id="about-year">2026</span>
-        Bidii Tea &middot; A brand of
-        Bidii Trends Engineering Ltd
-
-      </p>
-
-      <p>
-
-        <a href="../contact.html">Contact Us</a>
-
-        &middot;
-
-        <a href="mailto:exports@bidiitea.com">
-
-          exports@bidiitea.com
-
-        </a>
-
-      </p>
-
-    </div>
-
-  </footer>
+  <footer class="bidii-shared-footer">
+  <div class="bidii-footer-shell">
+    <div class="bidii-footer-brand"><h2>Bidii Tea</h2><p>Rooted in Kenya. Shared with the World.</p><p>Kenyan CTC, orthodox and specialty teas.</p></div>
+    <div><h2>Quick Links</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About Us</a></li><li><a href="../products.html">Our Products</a></li><li><a href="../gifts.html">Gift Collections</a></li><li><a href="../services.html">Services</a></li><li><a href="../team.html">Our Team</a></li><li><a href="../journal.html">Tea Journal</a></li><li><a href="../contact.html">Contact Us</a></li></ul></div>
+    <div><h2>Our Tea</h2><ul><li><a href="../products.html">CTC Black Tea</a></li><li><a href="../products.html">PF1 · BP1 · PD · D1</a></li><li><a href="../products.html">Orthodox Tea</a></li><li><a href="../products.html">Specialty Tea</a></li></ul></div>
+    <div><h2>Get in Touch</h2><p>Red Heron Centre, Kitengela, Kenya</p><p><a href="tel:+254722900950">+254 722 900 950</a></p><p><a href="mailto:exports@bidiitea.com" data-contact-email data-email-text>exports@bidiitea.com</a></p><p><a href="../contact.html#quote">Send an enquiry ↗</a></p></div>
+  </div>
+  <div class="bidii-footer-bottom"><span>© <span data-bidii-year>2026</span> Bidii Tea · A brand of Bidii Trends Engineering Ltd</span><span>Designed &amp; Developed by Gilvasoft Technologies Ltd</span></div>
+</footer>
 
 </body>
 
