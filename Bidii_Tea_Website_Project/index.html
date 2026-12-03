@@ -17,8 +17,8 @@
   <script src="js/animations.js" defer></script>
   <script src="js/whatsapp-widget.js" defer></script>
   <script src="./js/footer.js" defer></script>
-</head>
-<body>
+<link rel=stylesheet href=css/ticker.css><script src=js/ticker.js defer></script><style>.homepage-ticker{position:sticky;top:0;z-index:1000;background:#073e2c}.site-header{top:var(--homepage-ticker-height,36px)}</style></head>
+<body><div class=homepage-ticker><div class=bidii-ticker data-bidii-ticker hidden></div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Bidii Tea homepage"><img src="assets/images/brand/bidii-logo-transparent.png" alt="Bidii Tea official logo" width="160" height="112"></a>
@@ -128,4 +128,4 @@
 </main>
 <footer class="site-footer"><p>© <span id="year"></span> Bidii Tea · A brand of Bidii Trends Engineering Ltd</p><p>Kitengela, Kenya · <a href="mailto:exports@bidiitea.com">exports@bidiitea.com</a></p></footer>
 <script src="js/footer.js" defer></script>
-</body></html>
+<script>const ht=document.querySelector(String.fromCharCode(46)+String.fromCharCode(104)+'omepage-ticker');if(ht){new ResizeObserver(()=>document.documentElement.style.setProperty('--homepage-ticker-height',ht.offsetHeight+'px')).observe(ht);}</script></body></html>
